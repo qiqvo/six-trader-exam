@@ -753,7 +753,7 @@ figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; bac
   body { background: none; }
   .topbar, .summary-actions, .source-note { display: none; }
   .shell { width: 100%; padding: 0; }
-  .summary-card { padding: 0; border: 0; box-shadow: none; }
+  .summary-card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
   .guide h3 { break-after: avoid; }
-  blockquote, figure, table, .keys { break-inside: avoid; }
+  blockquote, figure, table, .keys, dl > div { break-inside: avoid; }
 }

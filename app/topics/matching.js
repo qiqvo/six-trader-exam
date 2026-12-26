@@ -99,8 +99,8 @@ guide: [
     "In the **opening** the same idea applies: if orders could be matched but there is no quote, the opening is delayed once. After that, the book opens even without a quote."
   ] },
   { h: "Iceberg Orders", src: "14.6", body: [
-    "The same rules as for Normal Orders, with one addition. The displayed quantity goes first. Then come the **other orders** at the same price. Only after that is the hidden quantity executed.",
-    { book: { ref: "88.00", head: ["Type", "Hidden", "Bid size", "Price", "Ask size"], rows: [["", "", "", "Market", "→ 700"], ["Iceberg", "900", "100", "87.00", ""], ["Normal", "", "200", "87.00", ""]] } },
+    "The same rules as for Normal Orders, with one addition. The displayed quantity has its place in the queue like any other order. The hidden quantity has none: the **other orders** at the same price all go before it.",
+    { book: { ref: "88.00", head: ["Type", "Hidden", "Bid size", "Price", "Ask size"], rows: [["", "", "", "Market", "700 ←"], ["Iceberg (older)", "900", "100", "87.00", ""], ["Normal (younger)", "", "200", "87.00", ""]] } },
     "The market order sells 700: first 100 to the tip of the iceberg, then 200 to the Normal Order, then 400 to the hidden quantity. All of it at 87.00.",
     { quote: [106, "As a basic principle, the displayed quantity", "with a new time stamp."] }
   ] },
@@ -239,7 +239,7 @@ practice: [
     o: ["300 units are executed at CHF 8.00, then trading stops because no quote is left", "500 units are executed at CHF 7.90, because this is the common price", "300 units are executed at CHF 8.00 and 200 units at CHF 7.90, without an interruption", "Nothing is executed, because the quote is too small for the order"], a: [0],
     src: "14.7.5", quote: [117, "Then the order book status switches", "on the order book."], terms: ["noquote", "quote"],
     why: "As long as there is a quote, the order is executed against it at 8.00. After that only an order is left on the other side, so the status is **Stop Trading No Quote**." },
-  { q: "The same situation, but the order at the end has the same price as the quote and was already in the book. A sell order for 500 units arrives. What happens?",
+  { q: "Continuous trading in the QDM: a sell order for 500 units arrives. Both entries at 8.00 have been in the book for some time. What happens?",
     book: { head: ["Type", "Bid size", "Price", "Ask size", "Type"], rows: [["Quote", "300", "8.00", "", ""], ["Order", "200", "8.00", "", ""], ["", "", "7.90", "500 ←", "Order"]] },
     o: ["300 units are executed at CHF 8.00, then trading stops", "500 units are executed at CHF 8.00 without an interruption", "500 units are executed at CHF 7.90 after an interruption", "300 units are executed at CHF 8.00 and 200 units at CHF 7.90"], a: [1],
     src: "14.7.5", quote: [118, "Trading is not interrupted if a limited order remains", "execution of the quote."], terms: ["noquote", "quote"],

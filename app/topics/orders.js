@@ -75,7 +75,8 @@ guide: [
       ["Iceberg Order", "**Limited only**", "Only the tip", "Minimum order value, topped up in tranches"],
       ["Retail Order", "Stop Limit: limited. Stop Loss: unlimited", "No, not before the trigger", "Only through STI"],
       ["AVD Order", "Limited or unlimited", "No", "Only for the opening and closing auction"],
-      ["Block Order", "Limited", "No", "SwissAtMid, minimum value"]] }
+      ["Block Order", "Limited*", "No", "SwissAtMid, minimum value"]] },
+    "* The module is not consistent here. The overview on p. 49 says “limited”, but the chapters on the interfaces (p. 25) and on Block Orders (p. 138) allow them without a limit as well."
   ] },
   { h: "Iceberg Order", src: "8.3.3.2", body: [
     "For large orders. Only the displayed quantity is visible, so the size does not move the price.",

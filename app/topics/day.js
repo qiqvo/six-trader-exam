@@ -47,6 +47,7 @@ guide: [
       ["Global Depository Receipts", "15:00", "The same"],
       ["Secondary Listing, Sponsored Foreign Shares, Separate Trading Lines", "09:00", "Closing auction 17:20 to 17:30"],
       ["ETFs, ETPs", "09:00", "Closing auction 17:30 to 17:35"],
+      ["ETFs on bonds of the Confederation", "09:00", "17:00"],
       ["Sponsored Funds", "09:15", "Closing auction 17:30 to 17:35"],
       ["Structured Products, Rights and Options", "09:15", "17:15"],
       ["Structured Products with ETH", "08:00", "21:45"],
