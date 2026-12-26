@@ -683,3 +683,77 @@ fieldset .choice-card { height: 100%; }
   .source-tag { max-width: 100%; text-align: left; }
   .source-tag select { max-width: calc(100vw - 24px); font-size: 16px; }
 }
+
+/* Tabs */
+.topbar { gap: 16px; }
+.topbar .source-tag { font-size: 13px; }
+.link-button { text-align: left; }
+.plain-table td + td { white-space: nowrap; }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #e9eeec; }
+.tabs button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 13px; font-weight: 700; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-current] { background: white; color: var(--ink); box-shadow: 0 1px 3px rgb(23 42 53 / 14%); }
+
+/* Passages, figures and tables in the notes */
+blockquote { max-width: 68ch; margin: 0; padding: 2px 0 2px 16px; border-left: 3px solid #8cc6be; color: #38505a; }
+blockquote p, blockquote ul { margin: 0; }
+blockquote ul { padding-left: 18px; }
+blockquote footer, figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
+figure { margin: 0; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.study-note :is(blockquote, figure) a, .note-source .link-button, .summary-copy a, .guide h3 a { color: var(--teal-dark); }
+.study-note :is(blockquote, figure) + :is(blockquote, figure) { margin-top: 14px; }
+.note-grid { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 13px; text-align: left; }
+.note-grid :is(th, td) { padding: 8px 11px; border: 1px solid #dfe7e4; vertical-align: top; }
+.note-grid th { background: #edf3f1; color: #3a5159; font-size: 12px; }
+.note-grid td { background: white; }
+.order-book { width: 100%; max-width: 460px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.order-book :is(th, td) { height: 34px; padding: 6px 10px; border: 1px solid #dfe7e4; background: white; text-align: center; }
+.order-book th { background: #edf3f1; color: #3a5159; font-size: 11px; font-weight: 750; }
+.context .order-book :is(th, td) { min-width: 0; }
+.book .context-note { margin-top: 7px; }
+
+/* Study notes by topic */
+.topic-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.topic-card { display: grid; gap: 7px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: left; align-content: start; }
+.topic-card:hover { border-color: #9ebbb6; background: #fbfdfc; }
+.topic-card strong { color: var(--ink); font-size: 15px; }
+.topic-card .progress-track { display: block; margin-top: auto; }
+.topic-card .progress-fill { display: block; }
+.guide { margin-top: 24px; }
+.guide h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 34px 0 10px; scroll-margin-top: 16px; font-size: 18px; }
+.guide h3 small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.guide > * + *:not(h3) { margin-top: 12px; }
+.guide h3 + *, .guide .keys h3 { margin-top: 0; }
+.guide ul { max-width: 68ch; color: inherit; font-size: inherit; line-height: inherit; }
+.guide li + li { margin-top: 3px; }
+.keys { padding: 16px 18px; border-radius: 12px; background: var(--teal-pale); }
+.guide .pairs > dl { max-width: 720px; gap: 0; border-top: 1px solid var(--line); }
+.pairs > dl > div { display: grid; grid-template-columns: minmax(110px, 190px) 1fr; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.summary-card .rules { margin: 12px 0 14px; }
+.rules li + li { margin-top: 6px; }
+.exam-set { gap: 8px; margin-top: 20px; font-size: 14px; }
+.exam-set legend { margin-bottom: 8px; }
+.exam-set label { cursor: pointer; }
+.exam-set input { margin: 0 6px 0 0; accent-color: var(--teal); }
+.loading { max-width: 420px; margin-top: 22px; }
+.summary-copy + .summary-copy { margin-top: 10px; }
+.summary-card .note-grid { margin-top: 20px; }
+.guide .note-grid { margin-top: 0; }
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 10px 16px; }
+  .tabs { order: 3; flex: 1 0 100%; }
+  .tabs button { flex: 1; min-height: 40px; padding: 0 6px; }
+}
+@media (max-width: 640px) {
+  .pairs > dl > div { grid-template-columns: 1fr; gap: 0; }
+  .note-grid :is(th, td) { padding: 7px 8px; }
+}
+@media print {
+  body { background: none; }
+  .topbar, .summary-actions, .source-note { display: none; }
+  .shell { width: 100%; padding: 0; }
+  .summary-card { padding: 0; border: 0; box-shadow: none; }
+  .guide h3 { break-after: avoid; }
+  blockquote, figure, table, .keys { break-inside: avoid; }
+}

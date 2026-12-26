@@ -11,9 +11,10 @@
 //             { figure: [page, [left, top, right, bottom], what it shows] }     box in fractions of the page
 //             { table: [[head, head], [cell, cell]] }
 //             { pairs: [[a, meaning], [b, meaning]] }   things that are easy to mix up
+//             { book: { head, rows, ref } }             an order book. ref is the reference price
 // notes     id of a question in the sample exam or the module: { a: solution, src, quote, terms, why, ex, diff }
 // practice  { q: question, o: options, a: [right options] } or { tf: statement, a: true or false },
-//           plus src, quote, terms, why, ex and book (an order book shown with the question)
+//           plus src, quote or figure, terms, why, ex and book (an order book shown with the question)
 //
 // ** marks bold text. All of it is written by AI from the training module, edition March 2026.
 //

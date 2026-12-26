@@ -120,7 +120,7 @@ guide: [
   ] },
   { h: "What nobody can see", src: "8.3.7", body: [
     "Pre-trade transparency means that orders are visible before they are executed. The red boxes are the exceptions.",
-    { figure: [52, [0.14, 0.33, 0.935, 0.875], "Overview of pre-trade transparency for market models, trading periods, order types and validities"] },
+    { figure: [52, [0.13, 0.33, 0.945, 0.875], "Overview of pre-trade transparency for market models, trading periods, order types and validities"] },
     "To remember: **Trading-At-Last**, SwissAtMid and Quote on Demand, the order types AVD, Retail, Iceberg (hidden part) and Block, and the validities **IOC, FOK and at-the-close**."
   ] },
   { h: "Client or own transaction, algorithmic trading", src: "8.3.9", body: [
@@ -296,7 +296,7 @@ practice: [
     why: "OTI is made for speed during the day. Nothing survives the evening, and nothing can be prepared for the next day. For that you need STI." },
   { q: "Which of these are not subject to pre-trade transparency?",
     o: ["Orders with the validity fill-or-kill", "Normal Orders with the validity good-for-day", "Auction Volume Discovery Orders", "Orders with the validity at-the-close, before the closing auction starts", "Quotes in the Quote-Driven Market"], a: [0, 2, 3],
-    src: "8.3.7", figure: [52, [0.14, 0.33, 0.935, 0.875], "Overview of pre-trade transparency"], terms: ["pretrade", "fok", "avd", "atclose"],
+    src: "8.3.7", figure: [52, [0.13, 0.33, 0.945, 0.875], "Overview of pre-trade transparency"], terms: ["pretrade", "fok", "avd", "atclose"],
     why: "Normal Orders and quotes are the visible part of the market. FOK never enters the book, AVD is hidden by design, and at-the-close orders appear only at 17:20." },
   { q: "Which statements about quotes are correct?",
     o: ["Only market makers and liquidity providers may enter them", "They can be one-sided or two-sided", "They can be entered without a price limit", "They are entered through QTI"], a: [0, 1, 3],

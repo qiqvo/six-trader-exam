@@ -138,7 +138,7 @@ practice: [
   { q: "Which of these can trigger the duty of ad hoc publicity?",
     o: ["The company has agreed on a merger", "The profit collapses unexpectedly", "The CEO resigns surprisingly", "A rumour about a takeover is spreading on the internet"], a: [0, 1, 2],
     src: "21.1", quote: [193, "Structural changes (e.g. mergers)", "key positions at the company"], terms: ["adhoc", "sensitive"],
-    why: "The first three are **facts** within the company. Rumours, ideas and intentions are not facts." },
+    why: "A merger, a collapse in profit and a change at the top are **facts** within the company. Rumours, ideas and intentions are not facts." },
   { q: "Under which conditions may an issuer postpone an ad hoc announcement?",
     o: ["The fact is based on its own plan or decision", "Publication is likely to harm its legitimate interests", "The share price would fall", "It ensures that the fact stays completely confidential"], a: [0, 1, 3],
     src: "21.1", quote: [194, "the issuer may postpone the announcement", "completely confidential."], terms: ["adhoc"],

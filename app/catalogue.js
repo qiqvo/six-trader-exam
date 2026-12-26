@@ -2,7 +2,7 @@
 // module (a PDF). Nothing is uploaded.
 //
 // The sample exam is plain text copied from the SIX self-test. It says nothing about which answers are
-// right, so the answers come from notes.js. The module contains a few sample questions with answers.
+// right, so the solutions come from the topics folder. The module has a few sample questions with answers.
 "use strict";
 (() => {
   const plain = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -85,11 +85,14 @@
     }).filter(t => t && !/^\d+ \| \d+$/.test(t) && !/^Sensitivity:/.test(t));
   }
 
-  async function readModule(data, onprogress = () => {}) {
-    let doc;
+  async function openPdf(data) {
     try {
-      doc = await window.pdfjsLib.getDocument({ data, isEvalSupported: false, useSystemFonts: false, disableFontFace: true, isOffscreenCanvasSupported: false, useWasm: false, verbosity: 0 }).promise;
+      return await window.pdfjsLib.getDocument({ data, isEvalSupported: false, useSystemFonts: false, disableFontFace: true, isOffscreenCanvasSupported: false, useWasm: false, verbosity: 0 }).promise;
     } catch (e) { throw new Error("This file could not be opened as a PDF."); }
+  }
+
+  async function readModule(data, onprogress = () => {}) {
+    const doc = await openPdf(data);
     const sections = {}, questions = [], pages = [""];
     let edition = "", section = "", q = null, part = "";
 
@@ -122,24 +125,25 @@
     for (const q of good) { q.why = q.why.replace(/\s+\.$/, ""); q.id = idOf(q); }
     if (!Object.keys(sections).length) throw new Error("This PDF does not look like the training module.");
 
-    // A passage in its original wording, given by page, first words and last words. If another edition
-    // has moved it to a different page, it is still found.
-    function passage([at, from, to]) {
-      const n = [at, ...pages.keys()].find(n => (pages[n] || "").includes(from));
-      if (!n) return null;
-      const text = pages[n] + " " + (pages[n + 1] || ""), a = text.indexOf(from), b = text.indexOf(to, a);
-      return b < 0 ? null : { page: n, text: text.slice(a, b + to.length) };
-    }
-    // Part of a page as a picture. The box is given in fractions of the page: left, top, right, bottom.
-    async function figure(n, [left, top, right, bottom]) {
-      const page = await doc.getPage(n), scale = 2.4, { width, height } = page.getViewport({ scale });
-      const c = document.createElement("canvas");
-      c.width = Math.round((right - left) * width); c.height = Math.round((bottom - top) * height);
-      await page.render({ canvasContext: c.getContext("2d"), viewport: page.getViewport({ scale, offsetX: -left * width, offsetY: -top * height }) }).promise;
-      return c.toDataURL("image/png");
-    }
-    return { edition, sections, pages, questions: good, passage, figure };
+    return { edition, sections, pages, questions: good };
   }
 
-  window.Catalogue = { readTest, readModule, idOf, keyOf, solve, isTrueFalse };
+  // A passage in its original wording, given by page, first words and last words. If another edition
+  // has moved it to a different page, it is still found.
+  function passage(pages, [at, from, to]) {
+    const n = [at, ...pages.keys()].find(n => (pages[n] || "").includes(from));
+    if (!n) return null;
+    const text = pages[n] + " " + (pages[n + 1] || ""), a = text.indexOf(from), b = text.indexOf(to, a);
+    return b < 0 ? null : { page: n, text: text.slice(a, b + to.length) };
+  }
+  // Part of a page as a picture. The box is given in fractions of the page: left, top, right, bottom.
+  async function figure(doc, n, [left, top, right, bottom]) {
+    const page = await doc.getPage(n), scale = 2.4, { width, height } = page.getViewport({ scale });
+    const c = document.createElement("canvas");
+    c.width = Math.round((right - left) * width); c.height = Math.round((bottom - top) * height);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: page.getViewport({ scale, offsetX: -left * width, offsetY: -top * height }) }).promise;
+    return c.toDataURL("image/png");
+  }
+
+  window.Catalogue = { readTest, readModule, openPdf, passage, figure, idOf, keyOf, solve, isTrueFalse };
 })();

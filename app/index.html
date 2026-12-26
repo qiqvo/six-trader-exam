@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIX trader exam</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SIX trader exam</span>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Main">
+        <button type="button" data-view="practice">Practise</button>
+        <button type="button" data-view="notes">Study notes</button>
+        <button type="button" data-view="intro">Test exam</button>
+      </nav>
+      <button class="link-button source-tag" id="files-button" type="button">Your files</button>
+    </header>
+
+    <main>
+      <section class="intro" id="intro" aria-labelledby="page-title" hidden>
+        <div>
+          <p class="eyebrow"><span id="study-count"></span></p>
+          <h1 id="page-title">Practise one question at a time.</h1>
+          <p class="intro-copy">Tick every answer you think is right, then check your choice. You see whether it is right, why, and what the training module says about it.</p>
+        </div>
+        <div class="intro-actions">
+          <button class="button secondary" id="shuffle-button" type="button">Shuffle questions</button>
+          <button class="button tertiary" id="reset-button" type="button">Reset progress</button>
+        </div>
+      </section>
+
+      <section class="quiz-card" id="quiz-panel" aria-label="Quiz" hidden>
+        <div class="progress-area">
+          <div class="progress-row">
+            <span id="position"></span>
+            <span id="clock" role="timer" hidden><span class="clock-label">Time left </span><strong id="time"></strong></span>
+            <span id="score"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Question position" aria-valuemin="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="question-tools">
+            <div class="tool" id="set-tool">
+              <label for="set-picker">Questions</label>
+              <select id="set-picker"></select>
+            </div>
+            <button class="button tertiary" id="cancel-button" type="button">Cancel exam</button>
+            <span class="question-tools-spacer"></span>
+            <div class="tool" id="order-tool">
+              <span class="order-status" id="order-status"></span>
+              <button class="button secondary" id="shuffle-again-button" type="button">Shuffle again</button>
+            </div>
+            <div class="tool">
+              <label for="question-picker">Jump to</label>
+              <select id="question-picker" aria-label="Jump to question"></select>
+            </div>
+          </div>
+        </div>
+
+        <article class="question-body" aria-labelledby="question-title">
+          <p class="question-kicker" id="question-category"></p>
+          <h2 id="question-title" tabindex="-1"></h2>
+          <div class="context" id="question-context" hidden></div>
+          <fieldset id="choices">
+            <legend id="choice-legend"></legend>
+            <div id="choice-list"></div>
+          </fieldset>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+          <div class="answer-row" id="answer-row">
+            <button class="button secondary" id="again-button" type="button">Try again</button>
+            <button class="button" id="check-button" type="button">Check answer</button>
+          </div>
+          <section class="context study-note" id="study-note" aria-label="Study note" hidden></section>
+        </article>
+
+        <div class="nav-row">
+          <button class="button secondary" id="previous-button" type="button">← Previous</button>
+          <div class="nav-group">
+            <button class="button secondary" id="middle-button" type="button"></button>
+            <button class="button secondary" id="next-button" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-card" id="summary-panel" hidden></section>
+
+      <p class="source-note" id="source-note">The practice questions and all study notes are written by AI from the training module, not by SIX. If a note and the module disagree, the module counts for the exam. Your own files stay on your computer. This is an independent project and is not affiliated with SIX.</p>
+    </main>
+  </div>
+  <script src="vendor/pdf.js"></script>
+  <script src="catalogue.js"></script>
+  <script src="study.js"></script>
+  <script src="topics/participants.js"></script>
+  <script src="topics/conduct.js"></script>
+  <script src="topics/access.js"></script>
+  <script src="topics/day.js"></script>
+  <script src="topics/models.js"></script>
+  <script src="topics/orders.js"></script>
+  <script src="topics/book.js"></script>
+  <script src="topics/matching.js"></script>
+  <script src="topics/alternative.js"></script>
+  <script src="topics/control.js"></script>
+  <script src="topics/reporting.js"></script>
+  <script src="topics/supervision.js"></script>
+  <script src="facts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

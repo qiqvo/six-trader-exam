@@ -57,7 +57,7 @@ guide: [
 ],
 notes: {
   "c2lqt0b8n9": { a: "02", src: "16.1", quote: [159, "Market Control may declare an on-exchange, on-order-book trade to be invalid", "are not ensured"], terms: ["mc", "mistrade"],
-    why: "The module names exactly these two reasons. The third answer fails twice: a request alone is not a reason, and for shares and funds the deadline is **30 minutes**, not 45." },
+    why: "The module names exactly these two reasons. The request within 45 minutes fails twice: a request alone is not a reason, and for shares and funds the deadline is **30 minutes**, not 45." },
   "zaoywjbluf": { src: "16", quote: [159, "The Exchange can interrupt trading, delete orders", "to reverse them."], terms: ["mc", "mistrade"],
     why: "Market Control is the part of the Exchange that watches trading in real time, so it also decides on mistrades. FINMA and SIX Exchange Regulation are not involved." }
 },
