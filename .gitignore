@@ -1,0 +1,9 @@
+# The sample exam and the training module belong to SIX. They stay on your computer.
+test/
+*.pdf
+*.PDF
+pdfs/*
+!pdfs/README.md
+
+__pycache__/
+.DS_Store
