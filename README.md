@@ -2,7 +2,7 @@
 
 Practise for the trader examination of SIX Swiss Exchange in your browser, with explained questions, study notes and a test exam.
 
-**The sample exam and the training module are not included.** They belong to SIX, so you add your own copies. The app reads them on your computer and uploads nothing. Without them you can still use the 242 practice questions and the study notes.
+**The sample exam and the training module are not included.** They belong to SIX, so you add your own copies. The app reads them on your computer and uploads nothing. Without them you can still use the 438 practice questions and the study notes.
 
 ## Quick start
 
@@ -39,7 +39,7 @@ No Python? Open `app/index.html` in your browser and choose the files under "Add
 |---|---|---|
 | Sample exam (your file) | 59 | From the self-test of SIX |
 | Training module (your PDF) | 10 | From the module |
-| Practice questions (included) | 242 | Written by AI, based on the module |
+| Practice questions (included) | 438 | Written by AI, based on the module |
 
 The app shows the source of every question, and you can practise each source separately.
 

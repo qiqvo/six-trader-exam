@@ -52,7 +52,14 @@ guide: [
      "As soon as the quote is confirmed or changed, trading continues.",
      "The order book is **not visible** in this second. It is updated at the end.",
      "Matching always follows the **auction rules**, even during continuous trading."],
-    { quote: [98, "The Exchange shall open continuous trading during the Price Validation Phase", "end of the Price Validation Phase."] }
+    { quote: [98, "The Exchange shall open continuous trading during the Price Validation Phase", "end of the Price Validation Phase."] },
+    "Example: a sell order with a limit of 3.18 meets a buy quote at 3.18. Now everything depends on the market maker:",
+    { table: [["The quote is …", "What happens to the order"],
+      ["confirmed at 3.18", "Executed at 3.18"],
+      ["improved to 3.19", "Executed at **3.19**, the new price"],
+      ["lowered to 3.17", "Not executed. It stays in the book"],
+      ["deleted", "Not executed. The phase ends at once"]] },
+    "The quote sets the price even if it is **smaller** than the orders. If market orders are left over after that, the status changes to Non-Opening."
   ] }
 ],
 notes: {
@@ -109,6 +116,33 @@ practice: [
   { q: "Which securities can be traded in SwissAtMid, but not through Swiss EBBO?",
     o: ["Blue Chip Shares", "Sparks Shares", "Investment Funds", "Mid-/Small-Cap Shares", "Global Depository Receipts"], a: [1, 2, 4],
     src: "8.1", figure: [40, [0.095, 0.115, 0.895, 0.7], "Overview of market models"], terms: ["mpob", "ebbo", "gdr"],
-    why: "Swiss EBBO compares prices in Europe, which only makes sense for shares that are traded in several places: Blue Chips and Mid-/Small-Caps. SwissAtMid covers these two and three more." }
+    why: "Swiss EBBO compares prices in Europe, which only makes sense for shares that are traded in several places: Blue Chips and Mid-/Small-Caps. SwissAtMid covers these two and three more." },
+  { q: "Price Validation Market: a sell order with a limit of CHF 2.41 meets a buy quote at CHF 2.41, and the Price Validation Phase starts. Which outcomes are correct?",
+    o: ["The quote is confirmed: execution at CHF 2.41", "The quote is raised to CHF 2.42: execution at CHF 2.42", "The quote is lowered to CHF 2.40: no execution", "The quote is deleted: execution at the reference price"], a: [0, 1, 2],
+    src: "14.5.4", quote: [105, "During Price Validation the quotes are updated to a worse price.", "Continuous Trading resumes."], terms: ["pvm", "pvp"],
+    why: "The market maker may still change its quote, so the trade takes place at the **new** price or not at all. After a worse quote the order simply stays in the book. Without a quote there is nothing to trade with." },
+  { q: "Price Validation Market: a buy order for 3,000 arrives. During the Price Validation Phase the market maker changes its sell quote from CHF 1.25 to CHF 1.23. At which price is the order executed?",
+    book: { head: ["Type", "Bid size", "Price", "Ask size", "Type"], rows: [["Order", "→ 3,000", "1.25", "40,000", "Quote"], ["Quote", "40,000", "1.22", "", ""]] },
+    o: ["CHF 1.23", "CHF 1.24", "CHF 1.25", "It is not executed"], a: [0],
+    src: "14.5.4", quote: [103, "During Price Validation the quotes are updated to a better price.", "immediately when Q1 is updated."], terms: ["pvp", "domination"],
+    why: "The price of the **updated** quote counts, even if the limit of the order would allow more. The phase ends as soon as the quote has been updated." },
+  { tf: "During the Price Validation Phase, all participants can see the order that has triggered it.", a: false,
+    src: "14.5.4", quote: [101, "O10 which is triggering the Price Validation Interruption", "Price Validation interruption."], terms: ["pvp", "pretrade"],
+    why: "Neither this order nor the order book is published in this phase. The market gets the update **afterwards**." },
+  { q: "Price Validation Market: market orders to buy 8,000 units meet a sell quote for 5,000. There are no other orders. What happens at the end of the Price Validation Phase?",
+    o: ["Nothing is executed until there is a quote for the full quantity of 8,000 units", "5,000 units are executed at the quote price, then the book stays closed", "8,000 units are executed at the quote price", "5,000 units are executed, and the other 3,000 are deleted"], a: [1],
+    src: "14.5.2", quote: [98, "If the entire volume of unlimited orders cannot be executed", "(Non Opening)."], terms: ["pvp", "nonopen", "overhang"],
+    why: "As much as possible is executed at the quote price. For the remaining 3,000 there is no seller, so the status changes to **Non-Opening**. The orders stay in the book." },
+  { q: "Price Validation Market: two orders could be matched, but there is no quote, so trading stops. After 10 seconds a market maker enters a quote. What happens?",
+    o: ["Trading is reopened at once", "Trading is reopened after 30 seconds in total", "The quote is rejected until trading is reopened", "The two orders are deleted"], a: [0],
+    src: "14.5.2", quote: [98, "The Exchange shall open continuous trading during the trading interruption", "expiry of the trading interruption."], terms: ["noquote", "pvm"],
+    why: "The interruption lasts 30 seconds, but this is the **maximum**. Trading only stopped because a quote was missing, so it continues as soon as there is one." },
+  { tf: "In the Price Validation Phase, orders are executed at the quote price even if the quote is smaller than the orders.", a: true,
+    src: "14.5.2", quote: [98, "In the Price Validation Phase, executable unlimited and limited orders", "(Quote Domination)."], terms: ["domination", "pvp"],
+    why: "Here the quote **always** sets the price. In the Quote-Driven Market, an incoming quote only does so if it is at least as large as the orders it meets." },
+  { q: "Which market models and trading services have no pre-trade transparency?",
+    o: ["Quote on Demand (QOD)", "SwissAtMid (MPOB)", "Quote-Driven Market (QDM)", "Central Limit Order Book (CLOB)"], a: [0, 1],
+    src: "8.1", figure: [37, [0.14, 0.42, 0.945, 0.625], "Market models and trading services"], terms: ["pretrade", "qod", "mpob"],
+    why: "Nobody sees what is waiting in Quote on Demand and SwissAtMid. The Price Validation Market is a mixture: its book is visible, except during the Price Validation Phase." }
 ]
 });

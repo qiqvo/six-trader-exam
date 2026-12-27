@@ -31,12 +31,14 @@ terms: {
   asp: ["Application service provider (ASP)", "A company whose technical infrastructure a participant uses to connect to the Exchange."],
   wall: ["Chinese wall", "A barrier between departments with different aims, so that confidential information does not reach the wrong people."],
   journal: ["Securities journal", "The record in which a securities firm enters all incoming orders and all transactions."],
+  exchange: ["Securities exchange", "An exchange for equities, funds and debt instruments, such as SIX Swiss Exchange. Raw materials have exchanges of their own."],
   selfreg: ["Self-regulation", "The trading venue makes and enforces its own rules, under the supervision of FINMA."]
 },
 guide: [
   { h: "The Exchange", src: "3.2", body: [
     "SIX Swiss Exchange AG is a privately owned **public limited company**. It is not an association and not a federal agency. The law gives it the right and the duty to regulate itself.",
     { quote: [14, "sets out the concept of self-regulation", "supervised by FINMA."] },
+    "SIX itself belongs to around 130 companies from Switzerland and abroad. They are its owners and its **users** at the same time.",
     "Surveillance & Enforcement, a unit of SIX Exchange Regulation, monitors trading. It reports suspected breaches of the law to FINMA and, if necessary, to the law enforcement authorities."
   ] },
   { h: "Securities firms", src: "4.1.1", body: [
@@ -62,6 +64,7 @@ guide: [
      "know how trading, clearing and settlement work on the Exchange,",
      "acknowledge the rules and regulations of the Exchange,",
      "be under the participant's direct right of instruction."],
+    "The participant applies for the registration in writing and reports changes without delay.",
     { table: [["Situation", "What happens"],
       ["Unregistered for two years", "The licence expires. The trader must pass the examination again."],
       ["Major system adaptation or regulatory amendment", "Refresher course for all registered traders."],
@@ -80,14 +83,15 @@ guide: [
     "The collateral deposit first secures what the participant owes to the **Exchange**. Only secondarily does it cover what it owes to other participants."
   ] },
   { h: "Duties of a participant", src: "4.3", body: [
-    "The participant must meet the admission requirements for as long as it takes part. It must not misuse the exchange system, and it documents everything that matters to the regulators: entries in the securities journal, telephone calls, electronic correspondence.",
+    "The admission allows the participant to trade for its own account **and** for third parties. In return, it must meet the admission requirements for as long as it takes part. It must not misuse the exchange system or pass on its data improperly, and it documents everything that matters to the regulators: entries in the securities journal, telephone calls, electronic correspondence.",
     "It must inform the Exchange or SIX Exchange Regulation **immediately** if",
     ["it has violated the Trading Rules or cannot comply with them,",
      "it has a technical problem with the connection,",
      "it no longer meets the technical and operational requirements,",
      "an authority has opened proceedings that matter for its admission or for a registration,",
      "its access to clearing or the central counterparty is suspended, or very likely will be."],
-    { quote: [18, "All relevant matters for regulatory purposes", "must be documented."] }
+    { quote: [18, "All relevant matters for regulatory purposes", "must be documented."] },
+    "If the Exchange asks for information, the participant has to provide it. Confidentiality is no reason to refuse, but the data can be given in **anonymous** form."
   ] },
   { h: "Chinese walls", src: "4.4.2", body: [
     "Departments with different aims are separated so that they cannot exchange information. This prevents conflicts of interest.",
@@ -189,6 +193,44 @@ practice: [
     why: "Self-regulation has a limit: suspected breaches of the **law** go to FINMA and, if necessary, to the prosecutors. The Exchange itself only punishes breaches of its own rules." },
   { tf: "A participant that connects through an application service provider is no longer responsible for complying with the rules of the Exchange.", a: false,
     src: "4.2.4", quote: [17, "The participant or application service provider (ASP) must ensure", "via the technical services of an ASP instead."], terms: ["asp", "participant"],
-    why: "The same requirements apply, whether the participant is connected directly or through an ASP. The ASP only provides the technology." }
+    why: "The same requirements apply, whether the participant is connected directly or through an ASP. The ASP only provides the technology." },
+  { q: "A bank based in Paris wants to trade directly on SIX Swiss Exchange. What does it need?",
+    o: ["Nothing, because it is already supervised in its home country", "An authorisation from FINMA as a remote participant", "The approval of the Swiss Bankers Association", "A branch in Switzerland"], a: [1],
+    src: "4.2.1", quote: [17, "The applicant must hold a licence from the Swiss Financial Market Supervisory Authority", "as laid down in the FMIA."], terms: ["remote", "finma"],
+    why: "Direct access always needs FINMA: a Swiss company needs a **licence** as a securities firm, a foreign one an **authorisation** as a remote participant. Otherwise the bank can only trade as a client of a participant." },
+  { tf: "A participant may trade on the Exchange for its own account and for the account of others.", a: true,
+    src: "4.3", quote: [17, "Admission entitles the participant", "third parties."], terms: ["participant", "tradingcap"],
+    why: "The admission covers both. Each order has to show which of the two it is: P for the participant's own account, R for a client." },
+  { q: "What is prohibited when a participant uses the exchange system?",
+    o: ["Manipulating the interfaces of the system", "Passing on data from the system improperly", "Connecting through an application service provider", "Trading for its own account"], a: [0, 1],
+    src: "4.3.3", quote: [18, "In particular, manipulating the exchange system", "is also prohibited."], terms: ["participant", "asp"],
+    why: "The same applies to exchange **software**: it may not be misused or passed on improperly. Connecting through a service provider and trading for its own account are normal activities of a participant." },
+  { q: "The Exchange investigates a case and asks a participant for documents that are protected by statutory confidentiality. What applies?",
+    o: ["The participant may refuse the information until all clients concerned have agreed", "The participant must provide the information, in anonymous form if required", "Only FINMA may ask for such documents", "Protected documents never have to be provided"], a: [1],
+    src: "4.3.5", quote: [18, "the participant must provide access to documents", "in anonymous form."], terms: ["participant", "ser"],
+    why: "The Exchange can only keep the market orderly if it gets the facts. Confidentiality is respected in another way: the data can be made **anonymous**." },
+  { q: "Why must a securities firm organise and monitor how confidential, price-sensitive information is handled?",
+    o: ["To detect improper market conduct", "To prevent disadvantages for clients", "To speed up the execution of orders", "To inform the public about shareholdings"], a: [0, 1],
+    src: "4.4.1", quote: [18, "The handling of confidential, price-sensitive information", "detriment to clients prevented."], terms: ["wall", "insider"],
+    why: "Whoever knows something that others do not know could misuse it, at the cost of the firm's own clients. Controls are meant to prevent this, or at least to bring it to light." },
+  { q: "A bank advises a company on a takeover. Its trading desk must not learn about it. Which measures help?",
+    o: ["Separate offices for the two departments", "Different staff in the two departments", "Restricted access rights in the IT systems", "A weekly meeting of both departments about current projects"], a: [0, 1, 2],
+    src: "4.4.2", quote: [19, "Areas of confidentiality must be created", "isolated and controlled."], terms: ["wall"],
+    why: "A Chinese wall is made of many measures: spatial, staffing, functional, organisational and technical ones. A joint meeting would open a door in this wall." },
+  { q: "Which statements about the registration of a trader are correct?",
+    o: ["It authorises a person to trade on behalf of a participant", "The application has to be submitted in writing", "FINMA carries it out", "Changes have to be reported to the Exchange without delay"], a: [0, 1, 3],
+    src: "4.1.3.1", quote: [16, "Registration authorises a person to act", "without delay."], terms: ["trader", "traderid"],
+    why: "The **Exchange** registers traders and gives them their trader ID. FINMA licenses the firms, not the individual traders." },
+  { tf: "After its admission, a participant no longer has to meet the admission requirements.", a: false,
+    src: "4.3.1", quote: [18, "The participant must comply with the admission requirements", "remains a participant."], terms: ["participant"],
+    why: "They apply for the **whole time**. A participant that can no longer meet them must inform the Exchange or SIX Exchange Regulation immediately." },
+  { q: "Which products are traded on a securities exchange?",
+    o: ["Equities", "Funds", "Debt instruments", "Raw materials"], a: [0, 1, 2],
+    src: "3.1", quote: [14, "Exchanges can be classified according to the nature", "Futures and options exchanges"], terms: ["exchange"],
+    why: "Raw materials, agricultural products and foodstuffs are traded on **commodities** exchanges. SIX Swiss Exchange was founded as a securities exchange." },
+  { q: "Who owns SIX?",
+    o: ["The Swiss Confederation", "Domestic and foreign companies that use its infrastructure", "The Swiss National Bank", "The issuers of the securities that are listed on the Exchange"], a: [1],
+    src: "2", quote: [12, "SIX is jointly owned by around 130", "users of the infrastructure."], terms: ["exchange"],
+    why: "The owners are the **users**. SIX is a private company, even though FINMA supervises the Exchange." }
 ]
 });
